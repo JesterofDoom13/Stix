@@ -117,6 +117,7 @@
             vim_keys = true;
             cpu_sensor = "acpitz/temp1";
             color_theme = "noctalia";
+            theme_background = false;
             update_ms = 500;
           };
         };
