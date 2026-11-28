@@ -10,12 +10,22 @@
         enable = true;
         keyBindings = {
           normal = {
+            # Navigation keys altered. 
+            # This makes more sense to the keys I'm already used to in neovim.
+            "H" = "tab-prev";
+            "K" = "back";
+            "J" = "forward";
+            "L" = "tab-next";
+            # Keepass integration
             "<Ctrl+s>" = "config-cycle tabs.show always never";
             "tt" = "cmd-set-text -s :tab-select";
             "co" = "tab-only --prev";
             "<Space>td" = "config-cycle colors.webpage.darkmode.enabled";
             "<Space>sl" = "cmd-set-text -s :session-load -c ";
-            "<Space>ss" = "cmd-set-text -s :session-save -o ";
+            "<Space>sS" = "cmd-set-text -s :session-save -o ";
+
+            "<Space>sd" = "session-load -c default";
+            "<Space>ss" = "session-load -c server";
 
           };
         };
