@@ -16,6 +16,8 @@
             "K" = "back";
             "J" = "forward";
             "L" = "tab-next";
+            "<Ctrl+Shift+H>" = "tab-move -";
+            "<Ctrl+Shift+L>" = "tab-move +";
             # Keepass integration
             "<Ctrl+s>" = "config-cycle tabs.show always never";
             "tt" = "cmd-set-text -s :tab-select";

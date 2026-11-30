@@ -46,7 +46,7 @@
           {
             match.app_id = "^dev[.]jester[.]quake$";
             default_scratchpad = "quake";
-            default_floating_size = { width = 0.91; height = 0.6; };
+            default_floating_size = { width = 0.91; height = 0.7; };
             default_position = { x = 0; y = 0; anchor = "top"; };
           }
           {
