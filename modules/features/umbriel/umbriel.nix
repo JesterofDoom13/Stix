@@ -24,6 +24,14 @@
       gtk.enable = true;
       x11.enable = true;
     };
+
+    gtk = {
+      enable = true;
+      iconTheme = {
+        name = "Colloid";
+        package = pkgs.colloid-icon-theme;
+      };
+    };
     programs.umbriel = {
       enable = true;
       settings = {
