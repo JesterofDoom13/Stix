@@ -18,7 +18,7 @@ let m = inputs.self.modules; in
       lutris
       protonup-qt
       protontricks
-      bottles
+      (bottles.override { removeWarningPopup = true; })
     ];
   };
 }
