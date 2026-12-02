@@ -218,7 +218,17 @@
         ];
         auto-optimise-store = true;
       };
-
+      fileSystems."/mnt/WhiteBand" = {
+        device = "/dev/disk/by-uuid/7d8a57de-e80a-4e08-8f9f-d7185c583793";
+        fsType = "btrfs";
+        options = [
+          "noauto"
+          "nofail"
+          "x-systemd.automount"
+          "x-systemd.idle-timeout=60"
+          "x-systemd.device-timeout=1s"
+        ];
+      };
     };
 }
 
