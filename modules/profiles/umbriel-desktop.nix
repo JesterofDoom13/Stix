@@ -9,6 +9,7 @@ let m = inputs.self.modules; in
     filemanager
 
     bluetooth
+    fonts
     sunshine
     flatpak # DO NOT REMOVE. Designed to pull in if homeManager has enabled a flatpak.
   ];

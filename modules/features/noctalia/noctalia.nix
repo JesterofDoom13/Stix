@@ -2,6 +2,7 @@
 
   flake.modules.homeManager.noctalia = { pkgs, lib, ... }:
     let
+      pythonEnv = pkgs.python3.withPackages (ps: [ ps.tomlkit ]);
       reloadScript = pkgs.writeShellApplication {
         name = "qutebrowser-noctalia-reload";
         # Add any CLI tools the script uses (e.g., pkgs.jq, pkgs.procps)
@@ -34,9 +35,6 @@
       programs.noctalia = {
         enable = true;
       };
-      # -- For Qutebrowser theming
-
-
       gtk = {
         enable = true;
         theme = {
@@ -48,11 +46,11 @@
         packages = with pkgs;
           [
             sn
+            pythonEnv
             adw-gtk3
             # Glib for use with phone connect plugin in noctalia
             # really just needs it for the gdbus.
             glib
-
           ];
 
         file = {
@@ -411,6 +409,5 @@
           };
         };
       };
-
     };
 }

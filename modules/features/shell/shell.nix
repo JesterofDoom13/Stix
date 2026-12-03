@@ -193,7 +193,7 @@
         p7zip-rar
         pandoc
         pcsc-tools
-        python3
+        # python3
         ruby
         unzip
       ];

@@ -87,6 +87,7 @@
         include.optional.files = [
           "~/.config/umbriel/noctalia.toml"
           "~/.config/umbriel/outputs.toml"
+          "~/.config/umbriel/noctalia-shaders.toml"
         ];
         input = {
           middle_click_paste = true;
@@ -155,6 +156,7 @@
 
           # Window management
           "Mod+Q" = "window-close";
+          "Alt+F4" = "window-close";
 
           ## Resizing
           "Mod+R" = { action = "submap resize"; repeat = false; };
@@ -218,12 +220,6 @@
           "Mod+9" = "workspace-switch 9";
           "Mod+Tab" = "output-focus-next";
           "Mod+Shift+Tab" = "spawn umbriel msg output-toggle eDP-1";
-
-          # "Mod+Shift+Space" = "window-move-to-scratchpad default";
-          # # "Mod+Space" = "scratchpad-toggle";
-          # "Mod+Ctrl+Space" = "window-restore-from-scratchpad default";
-          # "Mod+Alt+Space" = "scratchpad-focus-next default";
-
 
           # Misc
           # "Esc+1" = "spawn umbriel msg ouput-toggle eDP-1"; # Can't figure out what chord I want for this yet.
