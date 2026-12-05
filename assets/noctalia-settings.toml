@@ -8,13 +8,25 @@ capsule_fill = "surface"
 capsule_opacity = 0.35999999195337296
 capsule_padding = 9.0
 capsule_radius = 10
-center = [ "update", "bar", "date", "media", "bar_3", "cursor-effects", "shaders-bar" ]
+center = [ "bar_5", "date", "media" ]
 contact_shadow = true
-end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "session" ]
+end = [
+    "bar",
+    "bar_3",
+    "tray",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "battery",
+    "session"
+]
 margin_edge = 4
 padding = 4
 scale = 0.80000000447034836
-start = [ "workspaces", "group:g1", "status" ]
+start = [ "workspaces", "group:g1", "status", "update" ]
 thickness = 21
 
     [[bar.widgets.capsule_group]]
@@ -32,7 +44,15 @@ thickness = 21
 warning_threshold = 20
 
 [calendar]
+dedupe_events = true
 enabled = true
+
+    [calendar.account.nick_id]
+    name = "Personal"
+    type = "google"
+
+[control_center.calendar]
+show_events_location = true
 
 [desktop_widgets]
 schema_version = 2
@@ -84,6 +104,10 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
     action = "screen_off"
     enabled = true
     timeout = 660.0
+
+[keybinds]
+down = [ "Down", "Ctrl+n" ]
+up = [ "Up", "Ctrl+Shift+n", "Ctrl+p" ]
 
 [location]
 auto_locate = true
@@ -288,6 +312,9 @@ sort = "config"
 panel_placement = "floating"
 panel_position = "center"
 
+[plugin_settings."yuta/meeting-bar"]
+days = 5
+
 [plugins]
 enabled = [
     "davemhammer/tailscale",
@@ -299,7 +326,8 @@ enabled = [
     "shadowshard4080/storage-manager",
     "ezio-noir/umbriel-submap",
     "h465855hgg/cursor-effects",
-    "barrulus/umbriel-shaders"
+    "barrulus/umbriel-shaders",
+    "yuta/meeting-bar"
 ]
 
     [[plugins.source]]
@@ -324,12 +352,13 @@ niri_overview_type_to_launch_enabled = true
 polkit_colorize_icons = true
 screen_time_colorize_icons = true
 settings_show_advanced = true
+settings_window_translucent = true
 umbriel_audio_provider_enabled = true
 umbriel_overview_type_to_launch_enabled = true
 
     [shell.launcher]
     colorize_icons = true
-    pinned = [ "org.jellyfin.JellyfinDesktop", "nordend", "org.gnome.SimpleScan" ]
+    pinned = [ "org.jellyfin.JellyfinDesktop", "nordend", "org.gnome.SimpleScan", "dev.noctalia.luciole", "google-chrome" ]
     show_app_actions = true
 
         [shell.launcher.providers.emoji]
@@ -362,6 +391,7 @@ wallpaper_scheme = "faithful"
     community_ids = [
         "pear-desktop",
         "ytm-player",
+        "pywalfox",
         "qutebrowser",
         "zen-browser",
         "neovim",
@@ -397,13 +427,13 @@ directory = "/home/Jester/Pictures/Wallpapers"
     interval_seconds = 180
 
     [wallpaper.default]
-    path = "/home/Jester/Pictures/Wallpapers/wallpaper_halo_fan_art_04_1920x1080.jpg"
+    path = "/home/Jester/Pictures/Wallpapers/games-wallpaper-92.jpg"
 
     [wallpaper.last]
-    path = "/home/Jester/Pictures/Wallpapers/wallpaper_halo_fan_art_04_1920x1080.jpg"
+    path = "/home/Jester/Pictures/Wallpapers/games-wallpaper-92.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/Jester/Pictures/Wallpapers/wallpaper_halo_fan_art_04_1920x1080.jpg"
+    path = "/home/Jester/Pictures/Wallpapers/games-wallpaper-92.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/Jester/Pictures/Wallpapers/anime-moon-landscape.jpg"
@@ -425,6 +455,9 @@ type = "prponkshe/umbriel-displays:bar"
 
 [widget.bar_4]
 type = "noctalia/umbriel-companion:bar"
+
+[widget.bar_5]
+type = "yuta/meeting-bar:bar"
 
 [widget.clock]
 capsule = true

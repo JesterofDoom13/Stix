@@ -1,4 +1,8 @@
-{ inputs, ... }: {
+{ inputs, config, ... }:
+let
+  fm = config.flake.meta.fm;
+in
+{
   flake.modules.nixos.umbriel = { pkgs, ... }: {
     imports = [ inputs.umbriel.nixosModules.default ];
     programs.umbriel.enable = true;
@@ -48,6 +52,10 @@
             name = "music";
             spawn_when_empty = "pear-desktop";
           }
+          {
+            name = "chat";
+            spawn_when_empty = "glide -P chat --no-remote --name glide-chat --class glide-chat --new-window https://www.facebook.com/messages/t --new-tab https://messages.google.com/web/u/1/conversations";
+          }
         ];
 
         window_rule = [
@@ -61,6 +69,12 @@
             match.app_id = "^dev[.]jester[.]btop$";
             default_scratchpad = "btop";
             default_floating_size = { width = 0.91; height = 0.5; };
+            default_position = { x = 0; y = 0; anchor = "top"; };
+          }
+          {
+            match.app_id = "^glide-chat$";
+            default_scratchpad = "chat";
+            default_floating_size = { width = 0.91; height = 0.7; };
             default_position = { x = 0; y = 0; anchor = "top"; };
           }
         ];
@@ -123,15 +137,16 @@
           "Mod+Semicolon" = "spawn ghostty";
           "Mod+Apostrophe" = { action = "scratchpad-toggle quake"; repeat = false; };
           "Mod+P" = { action = "scratchpad-toggle btop"; repeat = false; };
-          "Mod+B" = "spawn qutebrowser";
-          "Mod+E" = "spawn pcmanfm-qt";
+          "Mod+U" = { action = "scratchpad-toggle chat"; repeat = false; };
+          "Mod+B" = "spawn glide";
+          "Mod+E" = "spawn ${fm}";
           "Mod+G" = "spawn google-chrome";
           "Mod+Shift+G" = "spawn noctalia msg notification-show '{\"app_name\":\"Steam\",\"summary\":\"Gamescope\",\"body\":\"Launching into GameScope\",\"urgency\":\"critical\",\"timeout_ms\":4000,\"icon\":\"circle-check\"}' && sleep 3 && start-gamescope-session";
 
           # Noctalias and Umbriel integration
           "Mod+Slash" = "spawn noctalia msg plugin jester/umbriel-which-key:service all root";
           "Mod+X" = { action = "submap noctalia"; repeat = false; };
-          "submap[noctalia],A" = { action = "spawn noctalia caffeine-enable"; submap = "reset"; };
+          "submap[noctalia],A" = { action = "spawn noctalia msg caffeine-toggle"; submap = "reset"; };
           "submap[noctalia],C" = { action = "spawn noctalia msg panel-toggle clipboard"; submap = "reset"; };
           "submap[noctalia],S" = { action = "spawn noctalia msg panel-toggle session"; submap = "reset"; };
           "submap[noctalia],P" = { action = "spawn noctalia msg panel-toggle icefish/phone-connect:details_floating"; submap = "reset"; };
