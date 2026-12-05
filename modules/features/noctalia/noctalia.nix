@@ -1,4 +1,8 @@
-{ inputs, ... }: {
+{ inputs, config, ... }:
+let
+  fm = config.flake.meta.fm;
+in
+{
 
   flake.modules.homeManager.noctalia = { pkgs, lib, ... }:
     let
@@ -14,7 +18,7 @@
       };
       # Update noctalia before every build. sn = sync noctalia
       sn = pkgs.writeShellScriptBin "sn" ''
-        #!/bin/bash
+        #!/usr/bin/env bash
         set -e
         CONFIG_DIR="$HOME/Stix"
         OUTPUT="$CONFIG_DIR/assets/noctalia-settings.toml"
@@ -26,15 +30,39 @@
       '';
       # Now use those settings
       settingsFile = (inputs.self + "/assets/noctalia-settings.toml");
+      poplocs = pkgs.writeShellScriptBin "poplocs" ''
+        #!/usr/bin/env bash
+
+        set -e
+
+        fm='${fm}'
+
+        dmnenu='noctalia dmenu'
+
+        prompt='-p Open:'
+
+        declare -A dirs=(
+          [Home]="~"
+          [Pictures]="~/Pictures/"
+          [Wallpapers]="~/Pictures/Wallpapers/"
+          [Downloads]="~/Downloads/"
+          [Documents]="~/Documents/"
+        )
+
+        echo $dmenu $prompt
+
+        choice=$(printf '%s\n' "''${!dirs[@]}" | $dmnenu $prompt )
+
+        $fm ''${dirs[$choice]}
+      '';
     in
     {
-      imports = [
-        inputs.noctalia.homeModules.default
-      ];
+      imports = [ inputs.noctalia.homeModules.default ];
 
-      programs.noctalia = {
-        enable = true;
-      };
+      programs.noctalia.enable = true;
+
+      programs.umbriel.settings.keybinds = { "Mod+D" = "spawn poplocs"; };
+
       gtk = {
         enable = true;
         theme = {
@@ -46,6 +74,7 @@
         packages = with pkgs;
           [
             sn
+            poplocs
             pythonEnv
             adw-gtk3
             # Glib for use with phone connect plugin in noctalia
@@ -60,8 +89,8 @@
           };
           # -- Personal templates for noctalia to handle. -----
           ".config/noctalia/templates.toml".text = ''
-            [theme.templates.user.tmux]
-            input_path  = "$XDG_CONFIG_HOME/noctalia/templates/tmux.conf"
+              [ theme.templates.user.tmux ]
+              input_path  = "$XDG_CONFIG_HOME/noctalia/templates/tmux.conf"
             output_path = "$XDG_CONFIG_HOME/tmux/noctalia-colors.conf"
             post_hook   = "tmux source-file $XDG_CONFIG_HOME/tmux/noctalia.conf 2>/dev/null || true"
             [theme.templates.user.fish]
@@ -71,7 +100,7 @@
             [theme.templates.user.qutebrowser]
             input_path  = "$XDG_CONFIG_HOME/qutebrowser/noctalia/template.py"
             output_path = "$XDG_CONFIG_HOME/qutebrowser/noctalia/colors.py"
-            post_hook   = "sh $XDG_CONFIG_HOME/qutebrowser/noctalia/reload.sh" 
+            post_hook   = "sh $XDG_CONFIG_HOME/qutebrowser/noctalia/reload.sh"
           '';
           # -- Tmux template  ------------------------------------
           ".config/noctalia/templates/tmux.conf".text = ''
@@ -175,12 +204,12 @@
 
             # Utility function to convert a #rrggbb hex color to an rgba() string with transparency.
             def hex_to_rgba(hex_color, alpha):
-                """Convert a #rrggbb hex string to a qutebrowser-compatible rgba() string."""
-                hex_color = hex_color.lstrip('#')
-                r = int(hex_color[0:2], 16)
-                g = int(hex_color[2:4], 16)
-                b = int(hex_color[4:6], 16)
-                return 'rgba({}, {}, {}, {})'.format(r, g, b, alpha)
+            """Convert a #rrggbb hex string to a qutebrowser-compatible rgba() string."""
+            hex_color = hex_color.lstrip('#')
+            r = int(hex_color[0:2], 16)
+            g = int(hex_color[2:4], 16)
+            b = int(hex_color[4:6], 16)
+            return 'rgba({}, {}, {}, {})'.format(r, g, b, alpha)
 
             ### Completion
 
@@ -411,3 +440,4 @@
       };
     };
 }
+

@@ -87,7 +87,6 @@
         include.optional.files = [
           "~/.config/umbriel/noctalia.toml"
           "~/.config/umbriel/outputs.toml"
-          "~/.config/umbriel/noctalia-shaders.toml"
         ];
         input = {
           middle_click_paste = true;
@@ -127,7 +126,7 @@
           "Mod+B" = "spawn qutebrowser";
           "Mod+E" = "spawn pcmanfm-qt";
           "Mod+G" = "spawn google-chrome";
-          "Mod+Shift+G" = "spawn noctalia msg notification-show 'Launching Gamescope...' && start-gamescope-session";
+          "Mod+Shift+G" = "spawn noctalia msg notification-show '{\"app_name\":\"Steam\",\"summary\":\"Gamescope\",\"body\":\"Launching into GameScope\",\"urgency\":\"critical\",\"timeout_ms\":4000,\"icon\":\"circle-check\"}' && sleep 3 && start-gamescope-session";
 
           # Noctalias and Umbriel integration
           "Mod+Slash" = "spawn noctalia msg plugin jester/umbriel-which-key:service all root";

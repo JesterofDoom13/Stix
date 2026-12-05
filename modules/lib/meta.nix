@@ -7,4 +7,5 @@
   };
 
   config.flake.meta.gpgKeyId = "D29E85FF9B3B52B7";
+  config.flake.meta.fm = "luciole";
 }
