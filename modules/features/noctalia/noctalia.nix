@@ -100,7 +100,7 @@ in
             [theme.templates.user.qutebrowser]
             input_path  = "$XDG_CONFIG_HOME/qutebrowser/noctalia/template.py"
             output_path = "$XDG_CONFIG_HOME/qutebrowser/noctalia/colors.py"
-            post_hook   = "sh $XDG_CONFIG_HOME/qutebrowser/noctalia/reload.sh"
+            # post_hook   = "sh $XDG_CONFIG_HOME/qutebrowser/noctalia/reload.sh"
           '';
           # -- Tmux template  ------------------------------------
           ".config/noctalia/templates/tmux.conf".text = ''

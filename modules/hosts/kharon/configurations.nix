@@ -116,29 +116,29 @@
       programs.solaar.enable = true;
 
       # XDG portals
-      xdg = {
-        # mime.defaultApplications = {
-        #   "inode/directory" = [ "org.kde.dolphin.desktop" ];
-        # };
-        portal = {
-          enable = true;
-          extraPortals = [
-            pkgs.kdePackages.xdg-desktop-portal-kde
-            pkgs.xdg-desktop-portal-gnome
-            pkgs.xdg-desktop-portal-gtk
-          ];
-          # config.niri = {
-          #   default = [
-          #     "kde"
-          #     "gnome"
-          #     "gtk"
-          #   ];
-          #   "org.freedesktop.impl.portal.FileChooser" = "kde";
-          #   "org.freedesktop.imp.portal.AppChooser" = "kde";
-          #   # "default" = [ "gtk" ];
-          # };
-        };
-      };
+      # xdg = {
+      #   # mime.defaultApplications = {
+      #   #   "inode/directory" = [ "org.kde.dolphin.desktop" ];
+      #   # };
+      #   portal = {
+      #     enable = true;
+      #     extraPortals = [
+      #       pkgs.kdePackages.xdg-desktop-portal-kde
+      #       pkgs.xdg-desktop-portal-gnome
+      #       pkgs.xdg-desktop-portal-gtk
+      #     ];
+      #     # config.niri = {
+      #     #   default = [
+      #     #     "kde"
+      #     #     "gnome"
+      #     #     "gtk"
+      #     #   ];
+      #     #   "org.freedesktop.impl.portal.FileChooser" = "kde";
+      #     #   "org.freedesktop.imp.portal.AppChooser" = "kde";
+      #     #   # "default" = [ "gtk" ];
+      #     # };
+      #   };
+      # };
 
       environment.etc."xdg/menus/applications.menu".source =
         "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";

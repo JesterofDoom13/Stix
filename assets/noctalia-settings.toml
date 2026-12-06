@@ -427,16 +427,16 @@ directory = "/home/Jester/Pictures/Wallpapers"
     interval_seconds = 180
 
     [wallpaper.default]
-    path = "/home/Jester/Pictures/Wallpapers/games-wallpaper-92.jpg"
+    path = "/home/Jester/Pictures/Wallpapers/wallpaper_gears_of_war_e-day_05_1920x1080.jpg"
 
     [wallpaper.last]
-    path = "/home/Jester/Pictures/Wallpapers/games-wallpaper-92.jpg"
+    path = "/home/Jester/Pictures/Wallpapers/wallpaper_gears_of_war_e-day_05_1920x1080.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/Jester/Pictures/Wallpapers/games-wallpaper-92.jpg"
+    path = "/home/Jester/Pictures/Wallpapers/wallpaper_gears_of_war_e-day_05_1920x1080.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/Jester/Pictures/Wallpapers/anime-moon-landscape.jpg"
+    path = "/home/Jester/Pictures/Wallpapers/wallpaper_gears_of_war_e-day_05_1920x1080.jpg"
 
 [weather]
 unit = "imperial"
