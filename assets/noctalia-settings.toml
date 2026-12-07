@@ -136,11 +136,11 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
     box_height = 196.0
     box_width = 720.0
-    cx = 960.00042724609375
-    cy = 990.75006103515625
+    cx = 1097.00048828125
+    cy = 1132.023681640625
     output = "DP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 1234.0
+    placement_width = 2194.0
     rotation = 0.0
     type = "login_box"
 
@@ -223,22 +223,22 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
     box_height = 208.0
     box_width = 368.0
-    cx = 960.43756103515625
-    cy = 295.38088989257812
+    cx = 1097.5
+    cy = 337.5
     output = "DP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 1234.0
+    placement_width = 2194.0
     rotation = 0.0
     type = "clock"
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
     box_height = 304.0
     box_width = 816.0
-    cx = 561.3856201171875
-    cy = 540.4376220703125
+    cx = 641.5
+    cy = 617.5
     output = "DP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 1234.0
+    placement_width = 2194.0
     rotation = 0.0
     type = "fancy_audio_visualizer"
 
@@ -248,22 +248,22 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
     box_height = 0.0
     box_width = 0.0
-    cx = 1369.990966796875
-    cy = 582.44732666015625
+    cx = 1565.5
+    cy = 665.5
     output = "DP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 1234.0
+    placement_width = 2194.0
     rotation = 0.0
     type = "calendar"
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
     box_height = 256.0
     box_width = 416.0
-    cx = 309.352783203125
-    cy = 890.51861572265625
+    cx = 353.5
+    cy = 1017.4999389648438
     output = "DP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 1234.0
+    placement_width = 2194.0
     rotation = 0.0
     type = "sysmon"
 
@@ -427,13 +427,13 @@ directory = "/home/Jester/Pictures/Wallpapers"
     interval_seconds = 180
 
     [wallpaper.default]
-    path = "/home/Jester/Pictures/Wallpapers/wallpaper_gears_of_war_e-day_05_1920x1080.jpg"
+    path = "/home/Jester/Pictures/Wallpapers/wp2667495-diablo-wallpaper-hd.jpg"
 
     [wallpaper.last]
-    path = "/home/Jester/Pictures/Wallpapers/wallpaper_gears_of_war_e-day_05_1920x1080.jpg"
+    path = "/home/Jester/Pictures/Wallpapers/wp2667495-diablo-wallpaper-hd.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/Jester/Pictures/Wallpapers/wallpaper_gears_of_war_e-day_05_1920x1080.jpg"
+    path = "/home/Jester/Pictures/Wallpapers/wp2667495-diablo-wallpaper-hd.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/Jester/Pictures/Wallpapers/wallpaper_gears_of_war_e-day_05_1920x1080.jpg"
