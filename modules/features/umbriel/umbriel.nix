@@ -69,7 +69,7 @@ in
             }
             {
               name = "music";
-              spawn_when_empty = "pear-desktop";
+              spawn_when_empty = "ghostty --class=dev.jester.lyre -e lyre";
             }
             {
               name = "chat";
@@ -90,6 +90,19 @@ in
               default_floating_size = { width = 0.91; height = 0.5; };
               default_position = { x = 0; y = 0; anchor = "top"; };
             }
+            {
+              match.app_id = "^dev[.]jester[.]lyre$";
+              default_scratchpad = "btop";
+              default_floating_size = { width = 0.6; height = 0.333; };
+              default_position = { x = 620; y = 550; anchor = "top"; };
+            }
+            {
+              match.app_id = "net[.]venipa[.]ytmdesktop";
+              default_scratchpad = "music";
+              default_floating_size = { width = 0.91; height = 0.5; };
+              default_position = { x = 0; y = 0; anchor = "top"; };
+            }
+
             {
               match.app_id = "^glide-chat$";
               default_scratchpad = "chat";
@@ -172,22 +185,23 @@ in
             "submap[noctalia],C" = { action = "spawn noctalia msg panel-toggle clipboard"; submap = "reset"; };
             "submap[noctalia],S" = { action = "spawn noctalia msg panel-toggle session"; submap = "reset"; };
             "submap[noctalia],P" = { action = "spawn noctalia msg panel-toggle icefish/phone-connect:details_floating"; submap = "reset"; };
-            "submap[noctalia],M" = { action = "spawn noctalia msg calendar-toggle"; submap = "reset"; };
+            "submap[noctalia],M" = { action = "spawn noctalia msg panel-toggle control-center calendar"; submap = "reset"; };
             "submap[noctalia],Mod+X" = "submap reset";
             "submap[noctalia],Escape" = "submap reset";
             "submap[Mod],X" = "submap noctalia";
 
             ## Noctalias Media management
-            "Mod+M" = { action = "spawn umbriel msg submap media && umbriel msg scratchpad-toggle music"; repeat = false; };
-            "submap[media],Mod+M" = "spawn umbriel msg submap reset && umbriel msg scratchpad-toggle music";
-            "submap[media],Escape" = "spawn umbriel msg submap reset && umbriel msg scratchpad-toggle music";
-            "submap[media],H" = "spawn noctalia msg media previous";
-            "submap[media],L" = "spawn noctalia msg media next";
-            "submap[media],J" = "spawn noctalia msg media toggle";
-            "submap[media],Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle"; allow_when_inhibited = true; repeat = false; };
-            # "submap[media],P" = "spawn pear-desktop";
-            "submap[media],Shift+J" = "spawn noctalia msg media volume-down 5";
-            "submap[media],Shift+K" = "spawn noctalia msg media volume-up 5";
+            "Mod+M" = { action = "spawn umbriel msg submap music && umbriel msg scratchpad-toggle music"; repeat = false; };
+            "submap[music],Mod+M" = "spawn umbriel msg submap reset && umbriel msg scratchpad-toggle music";
+            "submap[music],Escape" = "spawn umbriel msg submap reset && umbriel msg scratchpad-toggle music";
+            "submap[music],H" = "spawn noctalia msg media previous";
+            "submap[music],L" = "spawn noctalia msg media next";
+            "submap[music],J" = "spawn noctalia msg media toggle";
+            "submap[music],M" = "spawn noctalia msg panel-toggle control-center media";
+            "submap[music],Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle"; allow_when_inhibited = true; repeat = false; };
+            # "submap[music],P" = "spawn pear-desktop";
+            "submap[music],Shift+J" = "spawn noctalia msg media volume-down 5";
+            "submap[music],Shift+K" = "spawn noctalia msg media volume-up 5";
 
 
             # Window management

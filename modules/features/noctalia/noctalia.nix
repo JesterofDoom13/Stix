@@ -6,6 +6,15 @@ in
 
   flake.modules.homeManager.noctalia = { pkgs, lib, ... }:
     let
+      ytmdThemePush = pkgs.writers.writeFishBin "ytmd-theme-push" { } ''
+        set -x PATH ${lib.makeBinPath [ pkgs.curl pkgs.jq pkgs.websocat ]} $PATH
+
+        set css $XDG_CONFIG_HOME/noctalia/generated/ytmdesktop2.css
+        set ws (curl -fs http://127.0.0.1:9222/json | jq -r '[.[] | select(.url | test("music.youtube.com"))][0].webSocketDebuggerUrl // empty')
+        test -n "$ws"; or exit 0 # app not running
+
+        jq -n --rawfile css $css '{id: 1, method: "Runtime.evaluate", params: {expression: ("(()=>{let s=document.getElementById(\"noctalia-live\");if(!s){s=document.createElement(\"style\");s.id=\"noctalia-live\";document.head.append(s)}s.textContent=" + ($css | @json) + "})()")}}' | websocat -n1 $ws
+      '';
       pythonEnv = pkgs.python3.withPackages (ps: [ ps.tomlkit ]);
       reloadScript = pkgs.writeShellApplication {
         name = "qutebrowser-noctalia-reload";
@@ -101,6 +110,13 @@ in
             input_path  = "$XDG_CONFIG_HOME/qutebrowser/noctalia/template.py"
             output_path = "$XDG_CONFIG_HOME/qutebrowser/noctalia/colors.py"
             # post_hook   = "sh $XDG_CONFIG_HOME/qutebrowser/noctalia/reload.sh"
+            [theme.templates.user.ytmdesktop2]
+            input_path  = "$XDG_CONFIG_HOME/noctalia/templates/ytmdesktop2.css"
+            output_path = "$XDG_CONFIG_HOME/noctalia/generated/ytmdesktop2.css"
+            post_hook   = "${lib.getExe ytmdThemePush}"
+            [theme.templates.user.lyre]
+            input_path  = "$XDG_CONFIG_HOME/noctalia/templates/lyre.toml"
+            output_path = "$XDG_CONFIG_HOME/noctalia/generated/lyre.toml"
           '';
           # -- Tmux template  ------------------------------------
           ".config/noctalia/templates/tmux.conf".text = ''
@@ -423,6 +439,28 @@ in
 
             # Background color for webpages if unset (or empty to use the theme's color).
             c.colors.webpage.bg = surface
+          '';
+          ".config/noctalia/templates/ytmdesktop2.css".text = ''
+            html:not(.style-scope) {
+              --ytmusic-general-background-a: {{colors.surface.default.hex}} !important;
+              --ytmusic-general-background-b: {{colors.surface_container.default.hex}} !important;
+              --ytmusic-general-background-c: {{colors.surface_container_high.default.hex}} !important;
+              --ytmusic-nav-bar-background: {{colors.surface.default.hex}} !important;
+              --ytmusic-player-bar-background: {{colors.surface_container.default.hex}} !important;
+              --ytmusic-color-white1: {{colors.on_surface.default.hex}} !important;
+
+              --yt-spec-base-background: {{colors.surface.default.hex}} !important;
+              --yt-spec-raised-background: {{colors.surface_container.default.hex}} !important;
+              --yt-spec-menu-background: {{colors.surface_container_high.default.hex}} !important;
+              --yt-spec-text-primary: {{colors.on_surface.default.hex}} !important;
+              --yt-spec-text-secondary: {{colors.on_surface_variant.default.hex}} !important;
+              --yt-spec-call-to-action: {{colors.primary.default.hex}} !important;
+            }
+
+            body,
+            ytmusic-app {
+              background: {{colors.surface.default.hex}} !important;
+            }
           '';
           ".local/state/noctalia/community-templates/neovim/template.toml" = {
             text = ''

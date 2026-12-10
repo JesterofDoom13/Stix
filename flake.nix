@@ -43,13 +43,7 @@
     flake-file.url = "github:vic/flake-file";
     flake-parts.url = "github:hercules-ci/flake-parts";
     ghostty.url = "github:ghostty-org/ghostty";
-    glide = {
-      url = "github:glide-browser/glide.nix";
-      inputs = {
-        home-manager.follows = "home-manager";
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
+    glide.url = "github:glide-browser/glide.nix";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -100,7 +94,10 @@
       url = "github:uimataso/vimium-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ytm-player.url = "github:peternaame-boop/ytm-player";
+    ytmdesktop2-appimage = {
+      url = "file+https://github.com/Venipa/ytmdesktop2/releases/download/v1.9.1/YouTube-Music-for-Desktop-1.9.1.AppImage";
+      flake = false;
+    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake/beta";
       inputs = {

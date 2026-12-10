@@ -23,7 +23,6 @@
               syncthing
               umbriel-desktop
               keepassxc
-              # ytm
               music
             ];
           programs.xbox-cloud-gaming.enable = true;

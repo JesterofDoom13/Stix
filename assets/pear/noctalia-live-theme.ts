@@ -3,8 +3,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { createPlugin } from '@/utils';
 
-// Verify this matches where Noctalia writes the generated CSS
-const CSS_PATH = path.join(os.homedir(), '.config', 'YouTube Music', 'noctalia.css');
+// Check both possible config directories
+const candidates = [
+  path.join(os.homedir(), '.config', 'pear-desktop', 'noctalia.css'),
+  path.join(os.homedir(), '.config', 'YouTube Music', 'noctalia.css'),
+];
+const getCssPath = () => candidates.find((p) => fs.existsSync(p)) ?? candidates[0];
 const IPC_CHANNEL = 'noctalia-live-theme:update';
 
 export default createPlugin({
@@ -19,52 +23,65 @@ export default createPlugin({
     watcher: null as fs.FSWatcher | null,
 
     start({ window, ipc }) {
-      const sendCss = () => {
-        if (fs.existsSync(CSS_PATH)) {
-          const css = fs.readFileSync(CSS_PATH, 'utf-8');
-          window.webContents.send(IPC_CHANNEL, css);
-        }
-      };
+      try {
+        const readCss = () => {
+          const file = getCssPath();
+          return fs.existsSync(file) ? fs.readFileSync(file, 'utf-8') : '';
+        };
 
-      ipc.handle('noctalia-live-theme:get-initial', () => {
-        return fs.existsSync(CSS_PATH) ? fs.readFileSync(CSS_PATH, 'utf-8') : '';
-      });
-
-      const dir = path.dirname(CSS_PATH);
-      const filename = path.basename(CSS_PATH);
-
-      if (fs.existsSync(dir)) {
-        this.watcher = fs.watch(dir, (_eventType, changedFile) => {
-          if (changedFile === filename) {
-            setTimeout(sendCss, 50);
+        const sendCss = () => {
+          if (window && !window.isDestroyed()) {
+            window.webContents.send(IPC_CHANNEL, readCss());
           }
-        });
+        };
+
+        ipc.removeHandler?.('noctalia-live-theme:get-initial');
+        ipc.handle('noctalia-live-theme:get-initial', () => readCss());
+
+        const cssFile = getCssPath();
+        const dir = path.dirname(cssFile);
+        const filename = path.basename(cssFile);
+
+        if (fs.existsSync(dir)) {
+          this.watcher?.close();
+          this.watcher = fs.watch(dir, (_eventType, changedFile) => {
+            if (changedFile === filename) {
+              setTimeout(sendCss, 50);
+            }
+          });
+        }
+      } catch (err) {
+        console.error('[noctalia-live-theme] backend error:', err);
       }
     },
 
     stop() {
-      if (this.watcher) {
-        this.watcher.close();
-        this.watcher = null;
-      }
+      this.watcher?.close();
+      this.watcher = null;
     },
   },
 
   renderer: {
     async start({ ipc }) {
-      const styleEl = document.createElement('style');
-      styleEl.id = 'noctalia-live-theme-style';
-      document.head.appendChild(styleEl);
+      try {
+        let styleEl = document.getElementById('noctalia-live-theme-style') as HTMLStyleElement | null;
+        if (!styleEl) {
+          styleEl = document.createElement('style');
+          styleEl.id = 'noctalia-live-theme-style';
+          document.head.appendChild(styleEl);
+        }
 
-      const initialCss = await ipc.invoke('noctalia-live-theme:get-initial');
-      if (initialCss) {
-        styleEl.textContent = initialCss;
+        const initialCss = await ipc.invoke('noctalia-live-theme:get-initial');
+        if (initialCss && styleEl) {
+          styleEl.textContent = initialCss;
+        }
+
+        ipc.on(IPC_CHANNEL, (css: string) => {
+          if (styleEl) styleEl.textContent = css;
+        });
+      } catch (err) {
+        console.error('[noctalia-live-theme] renderer error:', err);
       }
-
-      ipc.on(IPC_CHANNEL, (css: string) => {
-        styleEl.textContent = css;
-      });
     },
   },
 });
-
