@@ -436,13 +436,13 @@ directory = "/home/Jester/Pictures/Wallpapers"
     interval_seconds = 180
 
     [wallpaper.default]
-    path = "/home/Jester/Pictures/Wallpapers/dpiu6hkyeiea1.png"
+    path = "/home/Jester/Pictures/Wallpapers/aiw5lqn.jpeg"
 
     [wallpaper.last]
-    path = "/home/Jester/Pictures/Wallpapers/dpiu6hkyeiea1.png"
+    path = "/home/Jester/Pictures/Wallpapers/aiw5lqn.jpeg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/Jester/Pictures/Wallpapers/dpiu6hkyeiea1.png"
+    path = "/home/Jester/Pictures/Wallpapers/aiw5lqn.jpeg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/Jester/Pictures/Wallpapers/wallpaper_gears_of_war_e-day_05_1920x1080.jpg"
