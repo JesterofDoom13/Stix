@@ -73,7 +73,7 @@
             plex = "fissh root@10.0.0.90";
             jelly = "fissh root@jellyfin";
             pi = "fissh pi@johnny";
-            head = "fissh root@10.0.0.94";
+            hhead = "fissh root@10.0.0.94";
             nixi = "fissh Jester@10.0.0.175";
             ssync = "fissh root@syncthing";
             homepage = "fissh root@homepage";
