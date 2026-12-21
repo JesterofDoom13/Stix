@@ -40,6 +40,7 @@
 , xxhash
 , simpleini
 , vulkan-memory-allocator
+, applyPathces
 }:
 
 let
@@ -128,6 +129,13 @@ let
       "-D${name}_CUSTOM_DIR=${storePath}"
     ])
     fetchedCpmSources);
+  # apply upstream's patch, since CPM skips patching a CUSTOM_DIR
+  libarchiveSrc = applyPatches {
+    name = "libarchive-source-patched";
+    src = fetchedCpmSources.libarchive;
+    patches = map (p: "${src}/.patch/libarchive/${p}")
+      (cpmManifest.libarchive.patches or [ ]);
+  };
 in
 stdenv.mkDerivation {
   pname = "lichii";
@@ -200,6 +208,7 @@ stdenv.mkDerivation {
     "-Dnx_tzdb_FORCE_BUNDLED=ON"
     "-Dnx_tzdb_CUSTOM_DIR=${tzdb}"
     "-Dtzdb_FORCE_BUNDLED=ON"
-    "-Dtzdb_CUSTOM_DIR=${tzdb}"
+    "-DLibArchive_FORCE_BUNDLED=ON"
+    "-DLibArchive_CUSTOM_DIR=${libarchiveSrc}"
   ] ++ autoCpmFlags;
 }
