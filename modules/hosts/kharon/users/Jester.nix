@@ -38,20 +38,38 @@
           home.packages = [
             pkgs.moonlight-qt
             pkgs.termusic
-            (pkgs.symlinkJoin {
-              name = "freecad-portal";
-              paths = [ pkgs.freecad ];
-              nativeBuildInputs = [ pkgs.makeWrapper ];
-              postBuild = ''
-                wrapProgram $out/bin/FreeCAD \
-                  --set QT_QPA_PLATFORMTHEME xdgdesktopportal
-                # freecad may be a separate binary rather than a symlink
-                if [ -e $out/bin/freecad ] && [ ! -L $out/bin/freecad ]; then
-                  wrapProgram $out/bin/freecad \
+            (
+              let
+                freecad-26 = pkgs.freecad.overrideAttrs (old: {
+                  version = "26.3";
+                  src = pkgs.fetchFromGitHub {
+                    owner = "FreeCAD";
+                    repo = "FreeCAD";
+                    tag = "26.3";
+                    hash = "sha256-1k41ieCuHppbJJ1obbg0FowaMXXGGFhwaO1qUvRQgQo=";
+                    fetchSubmodules = true;
+                  };
+                  # keep nixpkgs' PYTHONPATH patch; 26.3 already has the PySide include fix
+                  patches = [ (builtins.head old.patches) ];
+                  # 26.3 bundles Coin and pivy by default; use the nixpkgs ones
+                  cmakeFlags = old.cmakeFlags ++ [ "-DFREECAD_USE_EXTERNAL_COIN_PIVY=ON" ];
+                });
+              in
+              pkgs.symlinkJoin {
+                name = "freecad-portal";
+                paths = [ freecad-26 ];
+                nativeBuildInputs = [ pkgs.makeWrapper ];
+                postBuild = ''
+                  wrapProgram $out/bin/FreeCAD \
                     --set QT_QPA_PLATFORMTHEME xdgdesktopportal
-                fi
-              '';
-            })
+                  # freecad may be a separate binary rather than a symlink
+                  if [ -e $out/bin/freecad ] && [ ! -L $out/bin/freecad ]; then
+                    wrapProgram $out/bin/freecad \
+                      --set QT_QPA_PLATFORMTHEME xdgdesktopportal
+                  fi
+                '';
+              }
+            )
           ];
         };
     };

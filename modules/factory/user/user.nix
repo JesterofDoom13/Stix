@@ -10,9 +10,10 @@
           "audio"
           "dialout"
           "input"
-          "uinput"
+          "keyd"
           "lpadmin"
           "networkmanager"
+          "uinput"
           "video"
         ];
         shell = pkgs.fish;

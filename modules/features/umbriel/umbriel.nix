@@ -7,7 +7,7 @@ in
     imports = [ inputs.umbriel.nixosModules.default ];
     programs.umbriel.enable = true;
     environment.systemPackages = with pkgs; [
-      xwayland-satellite
+      # xwayland-satellite # Not needed anymore from my understanding. Leaving here if issues arise.
     ];
   };
   flake.modules.homeManager.umbriel = { pkgs, lib, ... }:
@@ -163,11 +163,6 @@ in
             };
           };
           keybinds = {
-            # Master submapper
-            # "Mod" = { action = "submap Mod"; repeat = false; };
-            # "submap[Mod],Mod" = "submap reset";
-            # "submap[Mod],Escape" = "submap reset";
-
             # Apps
             "Mod+Semicolon" = "spawn ghostty";
             "Mod+Apostrophe" = { action = "scratchpad-toggle quake"; repeat = false; };
