@@ -92,7 +92,7 @@ in
             }
             {
               match.app_id = "^dev[.]jester[.]lyre$";
-              default_scratchpad = "btop";
+              default_scratchpad = "music";
               default_floating_size = { width = 0.6; height = 0.333; };
               default_position = { x = 620; y = 550; anchor = "top"; };
             }
