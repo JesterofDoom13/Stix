@@ -213,6 +213,12 @@ let
             "mvim"
           ];
           # unwrappedCfgPath = utils.mkLuaInline "os.getenv('HOME') .. ''";
+          neovim-unwrapped = pkgs.neovim-unwrapped.overrideAttrs (old: {
+            postInstall = (old.postInstall or "") + ''
+              cp $out/share/applications/org.neovim.nvim.desktop \
+                $out/share/applications/nvim.desktop
+            '';
+          });
         };
         categories = {
           general = true;
@@ -237,6 +243,12 @@ let
             "debugnvim"
           ];
           unwrappedCfgPath = utils.mkLuaInline "os.getenv('HOME') .. '/.config/nvim'";
+          neovim-unwrapped = pkgs.neovim-unwrapped.overrideAttrs (old: {
+            postInstall = (old.postInstall or "") + ''
+              cp $out/share/applications/org.neovim.nvim.desktop \
+                $out/share/applications/nvim.desktop
+            '';
+          });
         };
         categories = {
           general = true;
