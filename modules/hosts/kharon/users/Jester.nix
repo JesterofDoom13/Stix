@@ -52,7 +52,10 @@
                   # keep nixpkgs' PYTHONPATH patch; 26.3 already has the PySide include fix
                   patches = [ (builtins.head old.patches) ];
                   # 26.3 bundles Coin and pivy by default; use the nixpkgs ones
-                  cmakeFlags = old.cmakeFlags ++ [ "-DFREECAD_USE_EXTERNAL_COIN_PIVY=ON" ];
+                  cmakeFlags = old.cmakeFlags ++ [
+                    "-DFREECAD_USE_EXTERNAL_COIN_PIVY=ON"
+                    "-DENABLE_DEVELOPER_TESTS=OFF"
+                  ];
                 });
               in
               pkgs.symlinkJoin {

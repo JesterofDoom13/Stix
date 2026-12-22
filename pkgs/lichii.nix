@@ -40,7 +40,7 @@
 , xxhash
 , simpleini
 , vulkan-memory-allocator
-, applyPathces
+, applyPatches
 }:
 
 let
