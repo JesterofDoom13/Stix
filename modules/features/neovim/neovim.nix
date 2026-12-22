@@ -235,7 +235,7 @@ let
         };
       };
     tvim = # for test nvim or debugging
-      { ... }:
+      {pkgs, ... }:
       {
         settings = {
           wrapRc = false;
