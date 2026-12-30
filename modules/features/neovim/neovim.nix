@@ -11,7 +11,7 @@ let
         general = with pkgs; [
           ast-grep
           chafa
-          cmake-lint
+          # cmake-lint
           curl
           fd
           fzf
