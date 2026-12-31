@@ -2,7 +2,7 @@
 colorize_icons = true
 
 [bar.widgets]
-background_opacity = 0.75999998301267624
+background_opacity = 0.7599999830126762
 capsule_border = "on_surface"
 capsule_fill = "surface"
 capsule_opacity = 0.35999999195337296
@@ -25,7 +25,7 @@ end = [
 ]
 margin_edge = 4
 padding = 4
-scale = 0.80000000447034836
+scale = 0.8000000044703484
 start = [ "workspaces", "group:g1", "status", "update" ]
 thickness = 21
 
@@ -66,13 +66,13 @@ widget_order = []
     [desktop_widgets.widget]
 
 [dock]
-background_opacity = 0.74999998323619366
+background_opacity = 0.7499999832361937
 colorize_icons = true
 concave_edge_corners = false
 cross_axis_padding = 2
 enabled = true
 icon_size = 20
-inactive_opacity = 0.73999998345971107
+inactive_opacity = 0.7399999834597111
 item_spacing = 0
 launcher_custom_image_colorize = true
 launcher_position = "start"
@@ -113,7 +113,7 @@ up = [ "Up", "Ctrl+Shift+n", "Ctrl+p" ]
 auto_locate = true
 
 [lockscreen]
-blur_intensity = 0.84999998100101948
+blur_intensity = 0.8499999810010195
 
 [lockscreen_widgets]
 enabled = true
@@ -166,7 +166,7 @@ widget_order = [
     box_height = 196.0
     box_width = 810.0
     cx = 640.0
-    cy = 882.45440673828125
+    cy = 882.4544067382812
     output = "WL-1"
     placement_height = 1041.0
     placement_width = 1280.0
@@ -374,7 +374,7 @@ umbriel_overview_type_to_launch_enabled = true
     wallpaper_placement = "floating"
 
     [shell.shadow]
-    alpha = 0.48999998904764652
+    alpha = 0.4899999890476465
 
     [shell.window_switcher]
     colorize_icons = true
