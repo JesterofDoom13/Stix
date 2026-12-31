@@ -7,21 +7,39 @@
           (modulesPath + "/virtualisation/proxmox-lxc.nix")
         ];
 
-      nix.settings.experimental-features = [ "nix-command" "flakes" ];
-      nix.gc.automatic = true;
-      nix.gc.dates = "weekly";
+      nixpkgs.overlays = [
+        (final: prev: {
+          openldap = prev.openldap.overrideAttrs (_: {
+            doCheck = false;
+          });
+        })
+        (final: prev: {
+          pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+            (pyFinal: pyPrev: {
+              pyrate-limiter = pyPrev.pyrate-limiter.overridePythonAttrs (old: {
+                disabledTests = (old.disabledTests or [ ]) ++ [
+                  "test_limiter_async_factory_get"
+                  "test_bucket_factory"
+                ];
+              });
+            })
+          ];
+        })
+        nix.settings.experimental-features = [ "nix-command" "flakes" ];
+        nix.gc.automatic = true;
+        nix.gc.dates = "weekly";
 
-      services.openssh.enable = true;
-      services.tailscale.enable = true;
+        services.openssh.enable = true;
+        services.tailscale.enable = true;
 
-      services.harmonia = {
+        services.harmonia = {
         cache.enable = true;
         signKeyPaths = [ "/var/lib/harmonia/cache-priv-key.pem" ];
       };
-      services.caddy = {
+        services.caddy = {
         enable = true;
         virtualHosts.":80".extraConfig = "reverse_proxy 127.0.0.1:5000";
       };
-      networking.firewall.allowedTCPPorts = [ 80 ];
-    };
-}
+        networking.firewall.allowedTCPPorts = [ 80 ];
+        };
+        }

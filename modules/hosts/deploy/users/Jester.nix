@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.nixos.gamix =
+  flake.modules.nixos.deploy =
     {
       imports =
         with inputs.self.modules.nixos;
