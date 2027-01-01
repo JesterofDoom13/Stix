@@ -15,7 +15,7 @@ in
 
         jq -n --rawfile css $css '{id: 1, method: "Runtime.evaluate", params: {expression: ("(()=>{let s=document.getElementById(\"noctalia-live\");if(!s){s=document.createElement(\"style\");s.id=\"noctalia-live\";document.head.append(s)}s.textContent=" + ($css | @json) + "})()")}}' | websocat -n1 $ws
       '';
-      pythonEnv = pkgs.python3.withPackages (ps: [ ps.tomlkit ]);
+      pythonEnv = pkgs.python3.withPackages (ps: [ ps.tomlkit ps.pygobject3 ]);
       reloadScript = pkgs.writeShellApplication {
         name = "qutebrowser-noctalia-reload";
         # Add any CLI tools the script uses (e.g., pkgs.jq, pkgs.procps)
@@ -86,9 +86,9 @@ in
             poplocs
             pythonEnv
             adw-gtk3
-            # Glib for use with phone connect plugin in noctalia
-            # really just needs it for the gdbus.
+            # -- For "Phone Connect" Plugin --------------------------------
             glib
+            #---------------------------------------------------------------
           ];
 
         file = {
