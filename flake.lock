@@ -1017,7 +1017,6 @@
         "plugins-markdownplus": "plugins-markdownplus",
         "umbriel": "umbriel",
         "vimium-options": "vimium-options",
-        "ytmdesktop2-appimage": "ytmdesktop2-appimage",
         "zen-browser": "zen-browser"
       }
     },
@@ -1111,18 +1110,6 @@
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
         "type": "github"
-      }
-    },
-    "ytmdesktop2-appimage": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-Ejj0QfSmQMLHLYW5uHEjZnp03Jjzafty9LnlHLT4Sv4=",
-        "type": "file",
-        "url": "https://github.com/Venipa/ytmdesktop2/releases/download/v1.9.1/YouTube-Music-for-Desktop-1.9.1.AppImage"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/Venipa/ytmdesktop2/releases/download/v1.9.1/YouTube-Music-for-Desktop-1.9.1.AppImage"
       }
     },
     "zen-browser": {

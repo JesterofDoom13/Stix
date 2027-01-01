@@ -147,6 +147,9 @@
               email = "JesterofDoom13@gmail.com";
             };
             init.defaultBranch = "main";
+            pull.rebase = true; # CI lock commits won't cause merge commits
+            rebase.autoStash = true; # pull even with uncommitted edits
+            push.autoSetupRemote = true;
           };
         };
         nh = {

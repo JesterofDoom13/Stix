@@ -318,7 +318,6 @@ days = 5
 [plugins]
 enabled = [
     "davemhammer/tailscale",
-    "icefish/phone-connect",
     "jester/stix-update",
     "noctalia/umbriel-companion",
     "prponkshe/umbriel-displays",
@@ -327,7 +326,8 @@ enabled = [
     "ezio-noir/umbriel-submap",
     "h465855hgg/cursor-effects",
     "barrulus/umbriel-shaders",
-    "yuta/meeting-bar"
+    "yuta/meeting-bar",
+    "icefish/phone-connect"
 ]
 
     [[plugins.source]]
