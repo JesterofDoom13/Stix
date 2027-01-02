@@ -5,7 +5,7 @@ My NixOS flake, mainly for my Steam Deck (`kharon`).
 ## Includes
 
 - Jovian-NixOS
-- Noctalia Shell
+- Noctalia
 - Umbriel
 - RetroDeck
 - Syncthing
@@ -20,7 +20,8 @@ My NixOS flake, mainly for my Steam Deck (`kharon`).
 
 ## CI
 
-Forgejo builds the hosts on push, and `deploy` serves the results as a binary cache. The GitHub repo is a mirror.
+Forgejo builds the hosts on push, and `deploy` serves the results as a binary
+cache. The GitHub repo is a mirror.
 
 To update a machine:
 
@@ -29,10 +30,11 @@ git pull
 nh os switch
 ```
 
-## Install from a NixOS live USB
+## Install from a NixOS Live USB
 
 > [!WARNING]
-> This partitions and formats disks. Check the device in the disko config first.
+> This partitions and formats disks. Check the device in the disko configuration
+> first.
 
 ### Clone
 
@@ -42,34 +44,37 @@ git clone https://github.com/JesterofDoom13/Stix.git
 cd Stix
 ```
 
-### Format and install
+### Format and Install
 
 ```bash
 # Partition, format and mount
 sudo nix --extra-experimental-features "nix-command flakes" \
     run github:nix-community/disko -- --mode format,mount <path-to-disko-config>
 
-# Install
-sudo mkdir -p /mnt/tmp
-sudo bash -c 'ulimit -n 65536; TMPDIR=/mnt/tmp nixos-install --flake .#min --option download-buffer-size 536870912'
+# Install and reboot
+sudo nixos-install --flake .#min
 sudo reboot
 ```
 
 ## Live ISO
 
-A bootable USB version of `kharon`, with an `install-kharon` command included. It doesn't include home folder data such as games, logins or SSH keys.
+A bootable USB version of `kharon`, with an `install-kharon` command included.
+It doesn't include home folder data such as games, logins, or SSH keys.
 
-### Get the image
+### Get the Image
 
-The `iso.yml` workflow builds it every Sunday, or on demand from the **Actions** tab. Then, on a machine that uses the `deploy` cache, from the same commit:
+The `iso.yml` workflow builds it every Sunday, or on demand from the **Actions**
+tab.
+Then, on a machine that uses the `deploy` cache, from the same commit:
 
 ```bash
 nix build .#nixosConfigurations.live.config.system.build.isoImage
 ```
 
-This downloads the finished image from the cache, or builds it locally if it isn't there.
+This downloads the finished image from the cache, or builds it locally if it
+isn't there.
 
-### Write it to USB
+### Write It to USB
 
 > [!WARNING]
 > `dd` erases the target drive. Check the device name with `lsblk` first.
@@ -79,9 +84,9 @@ lsblk
 sudo dd if="$(echo result/iso/*.iso)" of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
-### Install from the live session
+### Install from the Live Session
 
-Partition, format and mount the target at `/mnt` as above, then run:
+Partition, format, and mount the target at `/mnt` as above, then run:
 
 ```bash
 install-kharon
