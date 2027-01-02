@@ -4,6 +4,7 @@
       imports = with inputs.self.modules.nixos;
         [
           home-manager
+          forgejo
           (modulesPath + "/virtualisation/proxmox-lxc.nix")
         ];
 
@@ -26,7 +27,6 @@
           ];
         })
       ];
-      nix.settings.experimental-features = [ "nix-command" "flakes" ];
       nix.gc.automatic = true;
       nix.gc.dates = "weekly";
 
