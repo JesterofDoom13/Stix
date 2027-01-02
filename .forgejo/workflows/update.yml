@@ -1,0 +1,17 @@
+on:
+  schedule:
+    - cron: "0 9 * * 0"   # Sundays, 09:00 UTC
+  workflow_dispatch:       # "run now" button
+jobs:
+  update:
+    runs-on: nixos
+    steps:
+      - uses: actions/checkout@v4
+      - run: nix flake update
+      - run: bash scripts/build-hosts.sh
+      - run: |
+          git diff --quiet flake.lock && exit 0
+          git config user.name "stix-ci"
+          git config user.email "ci@stix.local"
+          git commit -m "flake.lock: weekly update" flake.lock
+          git push
