@@ -1,62 +1,88 @@
 # Stix
-My Steam Deck NixOS configurations
 
-Includes:
-- Jovian-NixOS 
+My NixOS flake, mainly for my Steam Deck (`kharon`).
+
+## Includes
+
+- Jovian-NixOS
 - Noctalia Shell
-- Niri Window Manager
-- RetroDeck 
+- Umbriel
+- RetroDeck
 - Syncthing
 
-## Steps to Get Started in NixOS LiveUSB
-### Clone Your Config:
+## Hosts
+
+| Host     | Purpose                                          |
+| -------- | ------------------------------------------------ |
+| `kharon` | Steam Deck                                       |
+| `gamix`  | Proxmox LXC for gaming and streaming             |
+| `deploy` | Proxmox LXC: Forgejo, CI runner and binary cache |
+
+## CI
+
+Forgejo builds the hosts on push, and `deploy` serves the results as a binary cache. The GitHub repo is a mirror.
+
+To update a machine:
+
+```bash
+git pull
+nh os switch
+```
+
+## Install from a NixOS live USB
+
+> [!WARNING]
+> This partitions and formats disks. Check the device in the disko config first.
+
+### Clone
 
 ```bash
 nix-shell -p git
-git clone <https://github.com/JesterofDoom13/Stix.git nixos-config
-cd nixos-config
+git clone https://github.com/JesterofDoom13/Stix.git
+cd Stix
 ```
 
->[!TIP]
->replace nixos-config with whatever folder you want to call it. 
->I put mine currently in a directory ~/Stix
-
-
-### Format Disk and Install:
+### Format and install
 
 ```bash
-# Format everything with disko
+# Partition, format and mount
 sudo nix --extra-experimental-features "nix-command flakes" \
-    run github:nix-community/disko -- --mode format,mount ./disko.nixK
-
-# Generate hardware config
-
-sudo nixos-generate-config --no-filesystems --root /mnt
-
-# Copy hardware config into your flake
-
-cp /mnt/etc/nixos/hardware-configuration.nix .
-git add .
-
-# Increase the open files limit for this session
-ulimit -n 65536
-
-# Increase download buffer size in nix config
-mkdir -p /etc/nix
-echo "download-buffer-size = 536870912" | sudo tee -a /etc/nix/nix.conf
-
-# Also increase for the sudo session
-sudo bash -c "ulimit -n 65536 && echo done"
-
-# Restart nix daemon to pick up the config change
-sudo systemctl restart nix-daemon
+    run github:nix-community/disko -- --mode format,mount <path-to-disko-config>
 
 # Install
-ulimit -n 65536
-sudo TMPDIR=/mnt/tmp nixos-install --flake .#min
+sudo mkdir -p /mnt/tmp
+sudo bash -c 'ulimit -n 65536; TMPDIR=/mnt/tmp nixos-install --flake .#min --option download-buffer-size 536870912'
 sudo reboot
 ```
 
->[!TIP]
-> Might not need all the ulimit commands anymore since I switched to 
-> using cachix pulled kernel. 
+## Live ISO
+
+A bootable USB version of `kharon`, with an `install-kharon` command included. It doesn't include home folder data such as games, logins or SSH keys.
+
+### Get the image
+
+The `iso.yml` workflow builds it every Sunday, or on demand from the **Actions** tab. Then, on a machine that uses the `deploy` cache, from the same commit:
+
+```bash
+nix build .#nixosConfigurations.live.config.system.build.isoImage
+```
+
+This downloads the finished image from the cache, or builds it locally if it isn't there.
+
+### Write it to USB
+
+> [!WARNING]
+> `dd` erases the target drive. Check the device name with `lsblk` first.
+
+```bash
+lsblk
+sudo dd if="$(echo result/iso/*.iso)" of=/dev/sdX bs=4M status=progress conv=fsync
+```
+
+### Install from the live session
+
+Partition, format and mount the target at `/mnt` as above, then run:
+
+```bash
+install-kharon
+```
