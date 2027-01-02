@@ -111,6 +111,7 @@
         enable = false;
       };
       systemd.network.wait-online.enable = false;
+      console.enable = lib.mkForce false;
       #------DO NOT REMOVE ------------------------
       networking.hosts =
         {
