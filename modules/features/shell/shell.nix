@@ -50,17 +50,40 @@
           interactiveShellInit = ''
             set fish_greeting
             if status is-interactive; and not set -q TMUX; tmux_smart_attach; end
+            set -g __fish_git_prompt_showupstream informative   # ↑ ahead, ↓ behind
+            set -g __fish_git_prompt_showdirtystate 1
+
+            function __git_bg_fetch
+                set -l head (git rev-parse --git-path FETCH_HEAD 2>/dev/null)
+                or return
+
+                # skip if fetched in the last 5 minutes
+                set -l age (path mtime --relative $head)
+                test -n "$age"; and test $age -lt 300; and return
+
+                env GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes" \
+                    git fetch --quiet >/dev/null 2>&1 &
+                disown
+            end
+
             function fish_prompt
-              # Use the universal variables set by Noctalia
-              set_color $my_prompt_color
-              echo -n (prompt_pwd)" "
-              set_color $my_prompt_secondary
-              if test -n "$IN_NIX_SHELL"
-                  echo -n (set_color blue)"(nix)" (set_color normal)
-              end
-              echo -n (fish_git_prompt)" "
-              echo -n "> "
-              set_color normal
+                __git_bg_fetch
+
+                if set -q SSH_CONNECTION
+                    set_color $my_prompt_secondary
+                    echo -n (prompt_hostname)":"
+                end
+
+                # Use the universal variables set by Noctalia
+                set_color $my_prompt_color
+                echo -n (prompt_pwd)" "
+                set_color $my_prompt_secondary
+                if test -n "$IN_NIX_SHELL"
+                    echo -n (set_color blue)"(nix)" (set_color normal)
+                end
+                echo -n (fish_git_prompt)" "
+                echo -n "> "
+                set_color normal
             end
           '';
           shellAbbrs = {
