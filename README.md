@@ -51,8 +51,19 @@ cd Stix
 sudo nix --extra-experimental-features "nix-command flakes" \
     run github:nix-community/disko -- --mode format,mount <path-to-disko-config>
 
-# Install and reboot
+# Install
+## For min install
 sudo nixos-install --flake .#min
+
+## for kharon install on Local LAN
+sudo nixos-install --flake .#kharon \
+    --option extra-substituters http://<deploy-lan-ip> \ # Have to discover this
+    --option extra-trusted-public-keys "stix-cache-1:1wiFSVA2PVTBRnSlPb+JuGtH7YoqlIkgTgOwYq+Hl4A="
+
+## Or just run a full install without the help of the local cache server
+sudo nixos-install --flake .#kharon \
+
+# Then reboot
 sudo reboot
 ```
 
