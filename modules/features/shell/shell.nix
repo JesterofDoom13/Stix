@@ -102,7 +102,7 @@
             homepage = "fissh root@homepage";
             authentik = "fissh root@authentik";
             romm = "fissh root@romm";
-            deploy = "fissh deploy@stix-deploy";
+            deploy = "fissh Jester@deploy";
             gamix = "fissh Jester@gamix";
           };
           functions = {
