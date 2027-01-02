@@ -1,13 +1,15 @@
-on: [push]
+on:
+  push:
+    paths:
+      - "**.nix"
+      - "flake.lock"
+      - "scripts/**"
+  schedule:
+    - cron: "0 10 * * *"   # 3am Mountain Standard Time
+  workflow_dispatch:
 jobs:
   build:
     runs-on: nixos
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          mkdir -p "$HOME/profiles"
-          for host in kharon gamix; do
-            p="$HOME/profiles/$host"
-            nix build ".#nixosConfigurations.$host.config.system.build.toplevel" --profile "$p"
-            nix-env --profile "$p" --delete-generations +3
-          done
+      - run: bash scripts/build-hosts.sh
