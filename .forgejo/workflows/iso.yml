@@ -1,0 +1,13 @@
+on:
+  schedule:
+    - cron: "0 12 * * 0"
+  workflow_dispatch:
+jobs:
+  iso:
+    runs-on: nixos
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p "$HOME/profiles"
+          nix build .#nixosConfigurations.live.config.system.build.isoImage --profile "$HOME/profiles/iso"
+          nix-env --profile "$HOME/profiles/iso" --delete-generations +1
